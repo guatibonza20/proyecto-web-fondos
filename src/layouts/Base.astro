@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import portada from '../assets/portada.jpg';
-import { empresa, enlaceWhatsApp } from '../config';
+import { empresa, enlaceWhatsApp, ruta } from '../config';
 
 interface Props {
   titulo?: string;
@@ -17,7 +17,7 @@ const tituloCompleto = titulo ? `${titulo} | ${empresa.nombreCorto}` : `${empres
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogPorDefecto = (await getImage({ src: portada, width: 1200, format: 'jpg' })).src;
 const ogImagen = new URL(imagen ?? ogPorDefecto, Astro.site).href;
-const ruta = Astro.url.pathname;
+const rutaActual = Astro.url.pathname;
 
 const datosNegocio = {
   '@context': 'https://schema.org',
@@ -28,7 +28,7 @@ const datosNegocio = {
   image: ogImagen,
   address: { '@type': 'PostalAddress', addressLocality: 'Moniquirá', addressRegion: 'Boyacá', addressCountry: 'CO' },
   areaServed: 'CO',
-  url: Astro.site?.href,
+  url: new URL(ruta('/'), Astro.site).href,
   ...(empresa.correo && { email: empresa.correo }),
 };
 
@@ -38,10 +38,10 @@ const redes = [
 ].filter(Boolean) as { nombre: string; url: string }[];
 
 const menu = [
-  { texto: 'Productos', href: '/#catalogo', activo: ruta.startsWith('/productos') },
-  { texto: 'Galería', href: '/galeria', activo: ruta.startsWith('/galeria') },
-  { texto: 'Nosotros', href: '/#nosotros', activo: false },
-  { texto: 'Preguntas', href: '/#preguntas', activo: false },
+  { texto: 'Productos', href: ruta('/#catalogo'), activo: rutaActual.startsWith(ruta('/productos')) },
+  { texto: 'Galería', href: ruta('/galeria'), activo: rutaActual.startsWith(ruta('/galeria')) },
+  { texto: 'Nosotros', href: ruta('/#nosotros'), activo: false },
+  { texto: 'Preguntas', href: ruta('/#preguntas'), activo: false },
 ];
 ---
 <!doctype html>
@@ -53,8 +53,8 @@ const menu = [
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={ruta('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={ruta('/sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content={empresa.nombre} />
@@ -77,13 +77,13 @@ const menu = [
 
     <header class="nav">
       <div class="wrap navinner">
-        <a class="brand" href="/" aria-label={`${empresa.nombre}, inicio`}>
+        <a class="brand" href={ruta('/')} aria-label={`${empresa.nombre}, inicio`}>
           <span class="brandmark" aria-hidden="true">◆</span>
           <span>FONDOS Y ACEROS<small>INOXIDABLES EL PANELERO</small></span>
         </a>
         <nav class="navlinks" id="menu" aria-label="Navegación principal">
           {menu.map((m) => <a href={m.href} class:list={{ activo: m.activo }} aria-current={m.activo ? 'page' : undefined}>{m.texto}</a>)}
-          <a class="btn" href="/#cotizar">Cotizar ahora ↗</a>
+          <a class="btn" href={ruta('/#cotizar')}>Cotizar ahora ↗</a>
         </nav>
         <button class="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
           <span></span><span></span><span></span>
@@ -104,10 +104,10 @@ const menu = [
         <div>
           <h2>Navegación</h2>
           <ul>
-            <li><a href="/#catalogo">Productos</a></li>
-            <li><a href="/galeria">Galería de trabajos</a></li>
-            <li><a href="/#preguntas">Preguntas frecuentes</a></li>
-            <li><a href="/#cotizar">Solicitar cotización</a></li>
+            <li><a href={ruta('/#catalogo')}>Productos</a></li>
+            <li><a href={ruta('/galeria')}>Galería de trabajos</a></li>
+            <li><a href={ruta('/#preguntas')}>Preguntas frecuentes</a></li>
+            <li><a href={ruta('/#cotizar')}>Solicitar cotización</a></li>
           </ul>
         </div>
         <div>

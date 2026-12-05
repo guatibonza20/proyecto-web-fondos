@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../config';
 import { Image } from 'astro:assets';
 import { fotosDe, type Producto } from '../lib/productos';
 
@@ -8,7 +9,7 @@ const [portada] = fotosDe(producto);
 const nFotos = producto.fotos.length;
 ---
 <article class="product" data-category={producto.categoria} data-name={`${producto.nombre} ${producto.etiqueta ?? ''}`}>
-  <a class="product-img" href={`/productos/${producto.slug}`} aria-label={`Ver ${producto.nombre}`}>
+  <a class="product-img" href={ruta(`/productos/${producto.slug}`)} aria-label={`Ver ${producto.nombre}`}>
     {portada ? (
       <Image
         src={portada.imagen}
@@ -25,11 +26,11 @@ const nFotos = producto.fotos.length;
   </a>
   <div class="product-body">
     <div class="tag">{producto.etiqueta ?? producto.categoria}</div>
-    <h3><a href={`/productos/${producto.slug}`}>{producto.titulo ?? producto.nombre}</a></h3>
+    <h3><a href={ruta(`/productos/${producto.slug}`)}>{producto.titulo ?? producto.nombre}</a></h3>
     <p>{producto.resumen}</p>
     <div class="product-actions">
-      <a class="btn" href={`/?producto=${encodeURIComponent(producto.nombre)}#cotizar`}>Cotizar</a>
-      <a class="btn light" href={`/productos/${producto.slug}`}>Ver detalles</a>
+      <a class="btn" href={ruta(`/?producto=${encodeURIComponent(producto.nombre)}#cotizar`)}>Cotizar</a>
+      <a class="btn light" href={ruta(`/productos/${producto.slug}`)}>Ver detalles</a>
     </div>
   </div>
 </article>

@@ -5,7 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import portada from '../assets/portada.jpg';
 import { productos, categorias } from '../lib/productos';
-import { empresa, enlaceWhatsApp } from '../config';
+import { empresa, enlaceWhatsApp, ruta } from '../config';
 import preguntas from '../data/preguntas.json';
 
 const schemaPreguntas = {
@@ -71,7 +71,7 @@ const schemaPreguntas = {
         <h2>Un aliado para quienes trabajan la panela.</h2>
         <p>Somos una empresa de {empresa.ciudad} dedicada a fabricar y comercializar equipos y herramientas para la industria panelera. Conocemos el trabajo del trapiche y te ayudamos a escoger la solución que mejor se adapta a tu producción.</p>
         <p>Escríbenos o llámanos para hablar del producto, las medidas, el material y los detalles de tu proyecto.</p>
-        <a class="btn" href="/galeria">Ver galería de trabajos ↗</a>
+        <a class="btn" href={ruta('/galeria')}>Ver galería de trabajos ↗</a>
       </div>
       <div class="about-panel">
         <h3>¿Qué puedes consultar con nosotros?</h3>

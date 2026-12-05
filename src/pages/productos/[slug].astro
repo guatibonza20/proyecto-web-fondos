@@ -5,7 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { productos, fotosDe, fotoGrande, type Producto } from '../../lib/productos';
-import { empresa, enlaceWhatsApp } from '../../config';
+import { empresa, enlaceWhatsApp, ruta } from '../../config';
 
 // Astro genera una página por cada producto del archivo productos.json.
 export function getStaticPaths() {
@@ -31,7 +31,7 @@ const schemaMigas = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL(ruta('/'), Astro.site).href },
     { '@type': 'ListItem', position: 2, name: producto.nombre, item: new URL(Astro.url.pathname, Astro.site).href },
   ],
 };
@@ -44,7 +44,7 @@ const relacionados = [
 <Base titulo={producto.nombre} descripcion={producto.resumen} imagen={og} schema={[schemaProducto, schemaMigas]}>
   <section class="detalle">
     <div class="wrap">
-      <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/#catalogo">Productos</a> › <span>{producto.nombre}</span></nav>
+      <nav class="migas" aria-label="Ruta"><a href={ruta('/')}>Inicio</a> › <a href={ruta('/#catalogo')}>Productos</a> › <span>{producto.nombre}</span></nav>
       <div class="detalle-grid">
         <div class="galeria">
           {principal ? (

@@ -19,3 +19,9 @@ export const empresa = {
 export function enlaceWhatsApp(mensaje: string) {
   return `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
+
+// Ruta base del sitio (en GitHub Pages es /proyecto-web-fondos). Úsala para todos los enlaces internos.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export function ruta(camino: string) {
+  return `${base}${camino}`;
+}

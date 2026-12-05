@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../config';
 import Base from '../layouts/Base.astro';
 ---
 <Base titulo="Página no encontrada">
@@ -7,7 +8,7 @@ import Base from '../layouts/Base.astro';
       <div class="kicker">Error 404</div>
       <h2 style="font-size:2.4rem;letter-spacing:-.04em;margin:10px 0 14px">No encontramos esta página.</h2>
       <p style="color:var(--muted)">Puede que el enlace haya cambiado. Vuelve al inicio para ver nuestros productos.</p>
-      <a class="btn" href="/">Ir al inicio</a>
+      <a class="btn" href={ruta('/')}>Ir al inicio</a>
     </div>
   </section>
 </Base>

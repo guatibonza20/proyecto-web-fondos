@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.elpanelero.com.co/sitemap-index.xml
+Sitemap: https://guatibonza20.github.io/proyecto-web-fondos/sitemap-index.xml
