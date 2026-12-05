@@ -1,0 +1,81 @@
+---
+// Visor de fotos: abre en grande cualquier enlace con el atributo data-zoom.
+// Navega con flechas del teclado, botones o deslizando el dedo en el celular.
+---
+<dialog id="visor" aria-label="Foto ampliada">
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <button class="nav prev" aria-label="Foto anterior">‹</button>
+  <button class="nav next" aria-label="Foto siguiente">›</button>
+</dialog>
+
+<script>
+  const visor = document.getElementById('visor') as HTMLDialogElement;
+  const img = visor.querySelector('img')!;
+  const pie = visor.querySelector('figcaption')!;
+  const todos = [...document.querySelectorAll<HTMLAnchorElement>('[data-zoom]')];
+  let enlaces = todos;
+  let actual = 0;
+
+  function mostrar(i: number) {
+    actual = (i + enlaces.length) % enlaces.length;
+    const a = enlaces[actual];
+    img.src = a.href;
+    img.alt = a.querySelector('img')?.alt ?? '';
+    pie.textContent = `${img.alt} · ${actual + 1} de ${enlaces.length}`;
+  }
+
+  let unaSola = false;
+  todos.forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Solo recorre las fotos visibles (por ejemplo, si la galería está filtrada).
+      enlaces = todos.filter((x) => x.offsetParent !== null);
+      unaSola = enlaces.length < 2;
+      visor.querySelectorAll<HTMLButtonElement>('.nav').forEach((b) => (b.hidden = unaSola));
+      mostrar(enlaces.indexOf(a));
+      visor.showModal();
+    }),
+  );
+
+  visor.querySelector('.prev')!.addEventListener('click', (e) => { e.stopPropagation(); mostrar(actual - 1); });
+  visor.querySelector('.next')!.addEventListener('click', (e) => { e.stopPropagation(); mostrar(actual + 1); });
+  visor.querySelector('.cerrar')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+
+  // Deslizar con el dedo
+  let x0 = 0;
+  visor.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  visor.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50 && !unaSola) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  dialog { border: 0; padding: 0; background: transparent; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; }
+  dialog::backdrop { background: rgba(5, 15, 14, 0.92); }
+  figure { margin: 0; height: 100%; display: grid; place-items: center; align-content: center; gap: 12px; padding: 60px 70px; }
+  img { max-width: 100%; max-height: calc(100vh - 140px); border-radius: 12px; object-fit: contain; }
+  figcaption { color: #dfe8e3; font-size: 0.9rem; text-align: center; }
+  button { position: fixed; border: 0; cursor: pointer; display: grid; place-items: center; }
+  .cerrar { top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; background: #fff; font-size: 1.1rem; }
+  .nav { top: 50%; transform: translateY(-50%); width: 50px; height: 64px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 2.2rem; line-height: 1; }
+  .nav:hover { background: rgba(255, 255, 255, 0.28); }
+  .nav[hidden] { display: none; }
+  .prev { left: 12px; }
+  .next { right: 12px; }
+  @media (max-width: 580px) {
+    figure { padding: 70px 10px; }
+    .nav { top: auto; bottom: 18px; transform: none; width: 56px; height: 48px; }
+    .prev { left: calc(50% - 64px); }
+    .next { right: calc(50% - 64px); }
+  }
+</style>

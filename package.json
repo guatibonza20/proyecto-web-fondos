@@ -1,0 +1,18 @@
+{
+  "name": "el-panelero-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Fondos y Aceros Inoxidables El Panelero (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3"
+  }
+}

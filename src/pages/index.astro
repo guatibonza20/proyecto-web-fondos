@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import portada from '../assets/portada.jpg';
+import { productos, categorias } from '../lib/productos';
+import { empresa, enlaceWhatsApp } from '../config';
+import preguntas from '../data/preguntas.json';
+
+const schemaPreguntas = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((p) => ({ '@type': 'Question', name: p.pregunta, acceptedAnswer: { '@type': 'Answer', text: p.respuesta } })),
+};
+
+---
+<Base schema={[schemaPreguntas]}>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Soluciones para el sector panelero</div>
+        <h1>Equipos hechos para el trabajo del <em>trapiche.</em></h1>
+        <p>Fabricamos fondos, pailas, bateas, calderas, filtros y herramientas en acero inoxidable, aluminio y cobre para la producción de panela. Cuéntanos qué necesitas y te enviamos una cotización a tu medida.</p>
+        <div class="actions">
+          <a class="btn gold" href="#catalogo">Ver productos <span>↓</span></a>
+          <a class="btn outline" href={enlaceWhatsApp('Hola, quiero información sobre los productos de El Panelero.')} target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
+        </div>
+        <div class="trustline"><span>Atención personalizada</span><span>Fabricación a la medida</span><span>{empresa.ciudad}</span></div>
+      </div>
+      <div class="hero-visual">
+        <Image src={portada} alt="Equipos en acero inoxidable fabricados por El Panelero" widths={[480, 720, 1000]} sizes="(max-width: 900px) 100vw, 540px" loading="eager" fetchpriority="high" />
+        <div class="photo-note"><strong>Calidad para la industria panelera</strong><span>Equipos, herramientas y soluciones para tu producción.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-grid">
+      <div class="strip-item"><div class="strip-icon">⚙</div><div><strong>Equipos para trapiches</strong><small>{productos.length} líneas de producto</small></div></div>
+      <div class="strip-item"><div class="strip-icon">📐</div><div><strong>Fabricación a la medida</strong><small>Cuéntanos tus medidas y necesidades</small></div></div>
+      <div class="strip-item"><div class="strip-icon">💬</div><div><strong>Cotiza por WhatsApp</strong><small>Respuesta directa y sencilla</small></div></div>
+    </div>
+  </div>
+
+  <section id="catalogo">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Nuestro catálogo</div><h2>Soluciones para cada etapa<br />del proceso panelero.</h2></div>
+        <p>Encuentra el equipo que buscas y solicita información sobre dimensiones, calibres, acabados y tiempos de fabricación.</p>
+      </div>
+      <div class="tools">
+        <div class="search"><input id="search" type="search" placeholder="Buscar producto…" aria-label="Buscar productos" /></div>
+        <div class="filters" role="group" aria-label="Filtrar productos">
+          <button class="filter active" data-filter="Todos">Todos</button>
+          {categorias.map((c) => <button class="filter" data-filter={c}>{c}</button>)}
+        </div>
+      </div>
+      <div class="products" id="products">
+        {productos.map((p) => <ProductCard producto={p} />)}
+      </div>
+      <div class="empty" id="empty">No encontramos productos con esa búsqueda. Prueba con otro nombre o filtro.</div>
+      <p class="notice">Los productos se cotizan según las especificaciones acordadas. ¿Necesitas algo que no está en la lista? <a href="#cotizar">Pídelo como fabricación especial.</a></p>
+    </div>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <div class="kicker">El Panelero</div>
+        <h2>Un aliado para quienes trabajan la panela.</h2>
+        <p>Somos una empresa de {empresa.ciudad} dedicada a fabricar y comercializar equipos y herramientas para la industria panelera. Conocemos el trabajo del trapiche y te ayudamos a escoger la solución que mejor se adapta a tu producción.</p>
+        <p>Escríbenos o llámanos para hablar del producto, las medidas, el material y los detalles de tu proyecto.</p>
+        <a class="btn" href="/galeria">Ver galería de trabajos ↗</a>
+      </div>
+      <div class="about-panel">
+        <h3>¿Qué puedes consultar con nosotros?</h3>
+        <ul class="checklist">
+          <li>Productos y referencias disponibles</li>
+          <li>Dimensiones y calibres</li>
+          <li>Fabricación a la medida</li>
+          <li>Precios, tiempos y condiciones de entrega</li>
+          <li>Recomendaciones según tu trapiche</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Así de sencillo</div><h2>Pedir una cotización<br />toma tres pasos.</h2></div>
+        <p>Cuéntanos qué necesitas y nos pondremos en contacto para revisar los detalles contigo.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Elige tu producto</h3><p>Explora el catálogo y selecciona el equipo que te interesa.</p></div>
+        <div class="step"><b>02</b><h3>Comparte los detalles</h3><p>Indica medidas, cantidades y cualquier requisito importante.</p></div>
+        <div class="step"><b>03</b><h3>Envía tu consulta</h3><p>WhatsApp abrirá un mensaje listo para enviar a nuestro equipo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="preguntas">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="kicker">Preguntas frecuentes</div>
+        <h2>Lo que más nos preguntan.</h2>
+        <p>¿Tienes otra duda? Escríbenos y te respondemos personalmente.</p>
+        <a class="btn light" href={enlaceWhatsApp('Hola, tengo una pregunta sobre sus productos.')} target="_blank" rel="noopener">Preguntar por WhatsApp ↗</a>
+      </div>
+      <div class="faq-lista">
+        {preguntas.map((p, i) => (
+          <details open={i === 0}>
+            <summary>{p.pregunta}</summary>
+            <p>{p.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="cotizar">
+    <div class="wrap quote-grid">
+      <div class="quote-copy">
+        <div class="eyebrow">Contacto y cotizaciones</div>
+        <h2>Cuéntanos qué necesita tu trapiche.</h2>
+        <p>Completa los datos básicos y se abrirá WhatsApp con tu solicitud lista. Podrás revisarla antes de enviarla.</p>
+        <div class="contact-points">
+          <div><span>⌖</span><div><strong>Ubicación</strong><br />{empresa.ciudad}, {empresa.pais}</div></div>
+          <div><span>☏</span><div><strong>WhatsApp</strong><br />{empresa.whatsappVisible}</div></div>
+          <div><span>◇</span><div><strong>Atención personalizada</strong><br />Consulta disponibilidad, medidas y entrega.</div></div>
+        </div>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const search = document.getElementById('search') as HTMLInputElement;
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const tarjetas = [...document.querySelectorAll<HTMLElement>('.products .product')];
+  const vacio = document.getElementById('empty')!;
+  let filtro = 'Todos';
+
+  // Quita tildes para que "calderas" encuentre "Calderas" y "cilindricas" encuentre "cilíndricas".
+  const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  function actualizar() {
+    const q = normalizar(search.value.trim());
+    let visibles = 0;
+    for (const t of tarjetas) {
+      const ok = normalizar(t.dataset.name ?? '').includes(q) && (filtro === 'Todos' || t.dataset.category === filtro);
+      t.style.display = ok ? '' : 'none';
+      if (ok) visibles++;
+    }
+    vacio.style.display = visibles ? 'none' : 'block';
+  }
+
+  search.addEventListener('input', actualizar);
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      filtro = b.dataset.filter ?? 'Todos';
+      botones.forEach((x) => x.classList.toggle('active', x === b));
+      actualizar();
+    }),
+  );
+</script>
+
+<style>
+  .hero { background: radial-gradient(ellipse at 82% 20%, rgba(214, 167, 92, 0.18), transparent 36%), linear-gradient(115deg, #102b2a, #16473d); color: #fff; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 50px; align-items: center; padding: 76px 0 80px; }
+  h1 { font-size: clamp(2.55rem, 5vw, 4.55rem); line-height: 1.02; letter-spacing: -0.055em; margin: 18px 0 22px; max-width: 720px; }
+  h1 em { font-style: normal; color: #e2bd7d; }
+  .hero p { font-size: 1.1rem; color: #d6e2dc; max-width: 570px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .trustline { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 30px; color: #d9e4de; font-size: 0.88rem; }
+  .trustline span::before { content: '✓'; color: var(--gold); font-weight: 900; margin-right: 8px; }
+  .hero-visual { position: relative; min-height: 410px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.17); background: #152d2a; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.22); }
+  .hero-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6, 20, 18, 0.8), transparent 60%); z-index: 1; }
+  .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .photo-note { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; background: rgba(9, 31, 28, 0.78); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.18); padding: 17px 18px; border-radius: 13px; }
+  .photo-note strong { display: block; font-size: 1.08rem; }
+  .photo-note span { color: #d4e0d8; font-size: 0.88rem; }
+
+  .strip { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 22px 0; }
+  .strip-item { display: flex; gap: 12px; align-items: center; }
+  .strip-icon { width: 42px; height: 42px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--green); font-size: 1.2rem; }
+  .strip-item strong { display: block; font-size: 0.95rem; }
+  .strip-item small { color: var(--muted); }
+
+  .tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .search { flex: 1; min-width: 220px; }
+  .search input { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 13px 15px; outline: none; }
+  .search input:focus { border-color: var(--green2); box-shadow: 0 0 0 3px rgba(28, 91, 76, 0.12); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+  .filter.active, .filter:hover { background: var(--green); border-color: var(--green); color: #fff; }
+  .empty { display: none; padding: 35px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
+  .notice { font-size: 0.85rem; color: var(--muted); margin-top: 18px; }
+  .notice a { color: var(--green2); font-weight: 700; text-decoration: underline; }
+
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+  .about-copy h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.045em; }
+  .about-copy p { color: var(--muted); }
+  .about-panel { padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  .about-panel h3 { font-size: 1.4rem; letter-spacing: -0.03em; }
+  .checklist { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  .checklist li::before { content: '✓'; display: inline-grid; place-items: center; background: #e4eee6; color: var(--green); font-weight: 900; width: 24px; height: 24px; border-radius: 50%; margin-right: 10px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; }
+  .step b { display: grid; place-items: center; width: 36px; height: 36px; background: var(--green); color: var(--gold); border-radius: 10px; margin-bottom: 15px; }
+  .step h3 { font-size: 1rem; margin-bottom: 6px; }
+  .step p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+  .quote { background: var(--green); color: #fff; }
+  .quote-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 55px; align-items: start; }
+  .quote h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.045em; }
+  .quote-copy p { color: #d2e0d8; }
+  .contact-points { display: grid; gap: 13px; margin-top: 25px; }
+  .contact-points > div { display: flex; gap: 12px; align-items: center; color: #e2ebe5; }
+  .contact-points span { color: var(--gold); font-size: 1.2rem; }
+
+
+  .faq { background: var(--cream); }
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 55px; align-items: start; }
+  .faq h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.08; letter-spacing: -0.045em; margin: 8px 0 14px; }
+  .faq-grid > div:first-child p { color: var(--muted); margin-bottom: 22px; }
+  .faq-lista { display: grid; gap: 10px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 0 20px; }
+  details[open] { box-shadow: var(--shadow); }
+  summary { cursor: pointer; font-weight: 750; padding: 17px 28px 17px 0; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--green2); font-weight: 400; }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--muted); margin: 0 0 18px; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .quote-grid, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
+    .hero-grid { padding: 55px 0; }
+    .hero-visual { min-height: 320px; }
+  }
+  @media (max-width: 580px) {
+    .hero-grid { padding: 44px 0; }
+    .hero-visual { min-height: 275px; }
+    h1 { font-size: 2.6rem; }
+    .hero p { font-size: 1rem; }
+    .strip-grid { grid-template-columns: 1fr; gap: 15px; padding: 18px 0; }
+    .steps { grid-template-columns: 1fr; }
+    .about-panel { padding: 23px; }
+  }
+</style>

@@ -1,0 +1,312 @@
+[
+  {
+    "slug": "pailas-en-aluminio",
+    "nombre": "Pailas en aluminio",
+    "categoria": "Aluminio",
+    "etiqueta": "Aluminio",
+    "resumen": "Pailas de aluminio para el proceso panelero. Consulta capacidades, medidas y disponibilidad.",
+    "descripcion": "Pailas de aluminio para la cocción y evaporación del jugo de caña en el trapiche. Cuéntanos la capacidad y las medidas que necesitas y te confirmamos disponibilidad y precio.",
+    "consulta": [
+      "Diámetro y profundidad",
+      "Capacidad",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "pailas-en-aluminio.jpg",
+        "alt": "Paila panelera de aluminio"
+      }
+    ]
+  },
+  {
+    "slug": "pailas-de-cobre",
+    "nombre": "Pailas de cobre",
+    "categoria": "Cobre",
+    "etiqueta": "Cobre fundido",
+    "resumen": "Pailas de cobre fundidas para el proceso panelero. Consulta capacidades, medidas y disponibilidad.",
+    "descripcion": "Pailas de cobre fundido, tradicionales en el proceso panelero. Consulta las capacidades y medidas disponibles y te asesoramos según tu trapiche.",
+    "consulta": [
+      "Diámetro y profundidad",
+      "Capacidad",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "pailas-de-cobre.jpg",
+        "alt": "Paila panelera de cobre fundida"
+      }
+    ]
+  },
+  {
+    "slug": "fondos-en-acero-inoxidable",
+    "nombre": "Fondos en acero inoxidable",
+    "categoria": "Acero inoxidable",
+    "resumen": "Fondos de acero inoxidable para el proceso panelero. Consulta capacidades, medidas y disponibilidad.",
+    "descripcion": "Fondos semiesféricos en acero inoxidable para la cocción y evaporación del jugo de caña. Indícanos el diámetro, la profundidad y el calibre que necesitas, o te asesoramos según tu hornilla.",
+    "consulta": [
+      "Diámetro y profundidad",
+      "Calibre de la lámina",
+      "Cantidad de fondos para tu hornilla"
+    ],
+    "fotos": [
+      {
+        "archivo": "fondos-en-acero-inoxidable.jpg",
+        "alt": "Fondo de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "fondos-con-falcas-soldadas",
+    "nombre": "Fondos en acero con falcas soldadas",
+    "categoria": "Acero inoxidable",
+    "resumen": "Fondos fabricados en acero con falcas soldadas. Disponibles en todas las medidas según las necesidades de tu trapiche.",
+    "descripcion": "Fondos en acero inoxidable con las falcas ya soldadas, listos para instalar en la hornilla. Los fabricamos en todas las medidas según las necesidades de tu trapiche.",
+    "consulta": [
+      "Medidas de la boca de la hornilla",
+      "Diámetro del fondo",
+      "Altura de las falcas"
+    ],
+    "fotos": [
+      {
+        "archivo": "fondos-con-falcas-soldadas.jpg",
+        "alt": "Fondo en acero inoxidable con falcas soldadas"
+      }
+    ]
+  },
+  {
+    "slug": "batea-panelera-cilindrica",
+    "nombre": "Batea panelera cilíndrica",
+    "categoria": "Acero inoxidable",
+    "resumen": "Batea de acero inoxidable para el proceso panelero. Consulta dimensiones y configuración disponibles.",
+    "descripcion": "Batea de fondo cilíndrico en acero inoxidable para el batido de la miel. Se puede fabricar con estructura metálica y ruedas para moverla con facilidad.",
+    "consulta": [
+      "Largo, ancho y profundidad",
+      "Con o sin base y ruedas",
+      "Calibre de la lámina"
+    ],
+    "fotos": [
+      {
+        "archivo": "batea-panelera-cilindrica.jpg",
+        "alt": "Batea panelera cilíndrica de acero inoxidable",
+        "encuadre": "center 68%"
+      }
+    ]
+  },
+  {
+    "slug": "batea-cuadrada-para-panela",
+    "nombre": "Batea cuadrada para panela",
+    "categoria": "Acero inoxidable",
+    "resumen": "Batea cuadrada de acero inoxidable para el proceso panelero. Consulta dimensiones y configuración disponibles.",
+    "descripcion": "Batea cuadrada en acero inoxidable para el batido y moldeo de la panela. La fabricamos según las medidas que necesites.",
+    "consulta": [
+      "Largo, ancho y alto",
+      "Con o sin ruedas",
+      "Calibre de la lámina"
+    ],
+    "fotos": [
+      {
+        "archivo": "batea-cuadrada-para-panela.jpg",
+        "alt": "Batea cuadrada de acero inoxidable para panela"
+      }
+    ]
+  },
+  {
+    "slug": "tanque-de-pozuelos",
+    "nombre": "Tanque de pozuelos o almacenamiento de líquidos",
+    "categoria": "Acero inoxidable",
+    "resumen": "Tanque de acero inoxidable para pozuelos o almacenamiento de líquidos. Consulta medidas, capacidad y configuración disponibles.",
+    "descripcion": "Tanque en acero inoxidable para pozuelos o para almacenar jugo y otros líquidos. Puede llevar válvula de salida. Consulta medidas, capacidad y configuración.",
+    "consulta": [
+      "Capacidad en litros",
+      "Medidas",
+      "Tipo de salida o válvula"
+    ],
+    "fotos": [
+      {
+        "archivo": "tanque-de-pozuelos.jpg",
+        "alt": "Tanque de acero inoxidable para pozuelos o almacenamiento de líquidos"
+      }
+    ]
+  },
+  {
+    "slug": "enfalcados-en-acero-inoxidable",
+    "nombre": "Enfalcados en acero inoxidable",
+    "titulo": "Enfalcados",
+    "categoria": "Acero inoxidable",
+    "resumen": "Enfalcados en acero inoxidable para trapiches paneleros. Consulta medidas, configuración y disponibilidad.",
+    "descripcion": "Enfalcados en acero inoxidable para trapiches paneleros, fabricados según las medidas de tu hornilla. Consulta medidas, configuración y disponibilidad.",
+    "consulta": [
+      "Medidas de la hornilla",
+      "Diámetro del fondo",
+      "Calibre de la lámina"
+    ],
+    "fotos": [
+      {
+        "archivo": "enfalcados-en-acero-inoxidable.jpg",
+        "alt": "Enfalcados de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "palines",
+    "nombre": "Palines",
+    "categoria": "Herramientas",
+    "resumen": "Palines de acero inoxidable para apoyar las labores del proceso panelero. Consulta diseños y medidas.",
+    "descripcion": "Palines en acero inoxidable de mango largo para batir y mover la miel. Consulta diseños, largo del mango y tamaño de la pala.",
+    "consulta": [
+      "Largo del mango",
+      "Tamaño de la pala",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "palines.jpg",
+        "alt": "Palín de acero inoxidable para el proceso panelero"
+      }
+    ]
+  },
+  {
+    "slug": "remellones",
+    "nombre": "Remellones",
+    "categoria": "Herramientas",
+    "resumen": "Remellones de acero inoxidable para el trabajo diario en el trapiche. Consulta diseños y medidas.",
+    "descripcion": "Remellones en acero inoxidable para trasladar la miel durante el proceso. Consulta diseños, diámetro y largo del mango.",
+    "consulta": [
+      "Diámetro",
+      "Largo del mango",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "remellones.jpg",
+        "alt": "Remellón de acero inoxidable"
+      }
+    ]
+  },
+  {
+    "slug": "filtros-prelimpiadores",
+    "nombre": "Filtros prelimpiadores",
+    "categoria": "Acero inoxidable",
+    "resumen": "Filtro prelimpiador en acero inoxidable grado alimenticio. Medidas generales: 110 × 50 × 50 cm. Consulta disponibilidad y especificaciones.",
+    "descripcion": "Filtro prelimpiador en acero inoxidable grado alimenticio para retirar impurezas del jugo de caña antes de la cocción. Medidas generales: 110 × 50 × 50 cm.",
+    "consulta": [
+      "Capacidad de molienda",
+      "Espacio disponible",
+      "Tipo de salida"
+    ],
+    "fotos": [
+      {
+        "archivo": "filtros-prelimpiadores.jpg",
+        "alt": "Filtro prelimpiador para panela en acero inoxidable grado alimenticio"
+      }
+    ]
+  },
+  {
+    "slug": "filtro-de-malla",
+    "nombre": "Filtro de malla",
+    "categoria": "Acero inoxidable",
+    "resumen": "Filtro de malla de acero inoxidable para apoyar la filtración en el proceso panelero. Consulta medidas y especificaciones.",
+    "descripcion": "Filtro de malla en acero inoxidable para apoyar la filtración en el proceso panelero. Consulta medidas, tipo de malla y especificaciones.",
+    "consulta": [
+      "Medidas",
+      "Tipo de malla",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "filtro-de-malla.jpg",
+        "alt": "Filtro de malla de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "filtros-cachaceros-y-de-valso",
+    "nombre": "Filtros Cachaceros y de Valso",
+    "categoria": "Acero inoxidable",
+    "resumen": "Soluciones para el manejo de impurezas durante el proceso. Solicita asesoría según tu instalación.",
+    "descripcion": "Filtros cachaceros y de valso en acero inoxidable para el manejo de la cachaza y las impurezas durante el proceso. Solicita asesoría según tu instalación.",
+    "consulta": [
+      "Tipo de instalación",
+      "Medidas",
+      "Capacidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "filtros-cachaceros-y-de-valso.jpg",
+        "alt": "Filtros cachaceros y de valso de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "calderas-en-acero-inoxidable",
+    "nombre": "Calderas en acero inoxidable",
+    "categoria": "Acero inoxidable",
+    "resumen": "Calderas de acero inoxidable para instalaciones paneleras. Consulta capacidades, medidas y configuración.",
+    "descripcion": "Calderas en acero inoxidable para hornillas paneleras, fabricadas según las medidas de tu instalación. Consulta capacidades, medidas y configuración.",
+    "consulta": [
+      "Medidas de la hornilla",
+      "Largo, ancho y alto",
+      "Calibre de la lámina"
+    ],
+    "fotos": [
+      {
+        "archivo": "calderas-en-acero-inoxidable.jpg",
+        "alt": "Caldera de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "semicalderas",
+    "nombre": "Semicalderas",
+    "categoria": "Acero inoxidable",
+    "resumen": "Semicalderas de acero inoxidable para diferentes configuraciones de trapiche. Consulta dimensiones y características.",
+    "descripcion": "Semicalderas en acero inoxidable para diferentes configuraciones de trapiche. Consulta dimensiones y características según tu hornilla.",
+    "consulta": [
+      "Medidas de la hornilla",
+      "Largo, ancho y alto",
+      "Calibre de la lámina"
+    ],
+    "fotos": [
+      {
+        "archivo": "semicalderas.jpg",
+        "alt": "Semicaldera de acero inoxidable para trapiche panelero"
+      }
+    ]
+  },
+  {
+    "slug": "lavagaveras",
+    "nombre": "Lavagaveras",
+    "categoria": "Acero inoxidable",
+    "resumen": "Equipos de lavado para gaveras. Pregunta por tamaños, distribución y opciones de fabricación.",
+    "descripcion": "Lavagaveras en acero inoxidable para el lavado de gaveras y utensilios. Pregunta por tamaños, distribución y opciones de fabricación.",
+    "consulta": [
+      "Medidas",
+      "Número de compartimientos",
+      "Con o sin patas"
+    ],
+    "fotos": [
+      {
+        "archivo": "lavagaveras.jpg",
+        "alt": "Lavagaveras de acero inoxidable"
+      }
+    ]
+  },
+  {
+    "slug": "gaveras-en-madera",
+    "nombre": "Gaveras en madera",
+    "categoria": "Madera",
+    "resumen": "Moldes tradicionales para dar forma a la panela. Consulta tamaños y formatos disponibles.",
+    "descripcion": "Gaveras en madera, los moldes tradicionales para dar forma a la panela. Consulta tamaños y formatos disponibles.",
+    "consulta": [
+      "Tamaño de la panela",
+      "Número de moldes por gavera",
+      "Cantidad"
+    ],
+    "fotos": [
+      {
+        "archivo": "gaveras-en-madera.jpg",
+        "alt": "Gaveras de madera para moldear panela"
+      }
+    ]
+  }
+]

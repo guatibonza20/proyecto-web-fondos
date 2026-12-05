@@ -1,0 +1,77 @@
+---
+import { empresa } from '../config';
+import { productos } from '../lib/productos';
+
+interface Props { productoInicial?: string }
+const { productoInicial = '' } = Astro.props;
+---
+<form class="form-card" id="quoteForm" data-whatsapp={empresa.whatsapp} data-empresa={empresa.nombre}>
+  <h3>Solicitar cotización</h3>
+  <p>Los campos marcados con * son necesarios para preparar tu mensaje.</p>
+  <div class="form-grid">
+    <div class="field"><label for="name">Nombre *</label><input id="name" name="name" required placeholder="Tu nombre" autocomplete="name" /></div>
+    <div class="field"><label for="city">Ciudad o municipio *</label><input id="city" name="city" required placeholder="Ej. Moniquirá" /></div>
+    <div class="field full">
+      <label for="product">Producto de interés *</label>
+      <select id="product" name="product" required>
+        <option value="">Selecciona un producto</option>
+        {productos.map((p) => <option selected={p.nombre === productoInicial}>{p.nombre}</option>)}
+        <option>Otro / fabricación especial</option>
+      </select>
+    </div>
+    <div class="field"><label for="quantity">Cantidad</label><input id="quantity" name="quantity" type="number" min="1" placeholder="Ej. 2" /></div>
+    <div class="field"><label for="size">Medidas aproximadas</label><input id="size" name="size" placeholder="Ej. 150 × 75 cm" /></div>
+    <div class="field full"><label for="details">Detalles de tu solicitud</label><textarea id="details" name="details" placeholder="Material, calibre, uso, entrega u otra especificación…"></textarea></div>
+  </div>
+  <button class="btn gold" type="submit">Preparar mensaje por WhatsApp ↗</button>
+  <p class="form-hint">Este formulario no guarda tus datos: prepara el mensaje y abre WhatsApp para que tú lo envíes.</p>
+</form>
+
+<script>
+  const form = document.getElementById('quoteForm') as HTMLFormElement | null;
+  if (form) {
+    // Si llegan desde una tarjeta (?producto=...), se preselecciona el producto.
+    const elegido = new URLSearchParams(location.search).get('producto');
+    const select = form.querySelector<HTMLSelectElement>('#product');
+    if (elegido && select) select.value = elegido;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const lineas = [
+        `Hola, quiero solicitar una cotización a ${form.dataset.empresa}.`,
+        '',
+        `Nombre: ${d.get('name')}`,
+        `Ciudad/municipio: ${d.get('city')}`,
+        `Producto: ${d.get('product')}`,
+        `Cantidad: ${d.get('quantity') || 'Por definir'}`,
+        `Medidas aproximadas: ${d.get('size') || 'Por definir'}`,
+        `Detalles: ${d.get('details') || 'Sin detalles adicionales'}`,
+        '',
+        'Quedo atento(a). Gracias.',
+      ];
+      const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>
+
+<style>
+  .form-card { background: #fff; color: var(--ink); padding: 27px; border-radius: 17px; }
+  .form-card h3 { font-size: 1.35rem; margin-bottom: 5px; }
+  .form-card > p { color: var(--muted); font-size: 0.9rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 0.85rem; font-weight: 750; }
+  .field input, .field textarea, .field select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; outline: none; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--green2); box-shadow: 0 0 0 3px rgba(28, 91, 76, 0.12); }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .btn { width: 100%; }
+  .form-hint { font-size: 0.78rem; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 580px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .form-card { padding: 20px; }
+  }
+</style>

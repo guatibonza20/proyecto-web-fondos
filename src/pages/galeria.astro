@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { categorias, todasLasFotos, fotoGrande } from '../lib/productos';
+
+const grandes = await Promise.all(todasLasFotos.map((f) => fotoGrande(f.imagen)));
+const cuantas = (c: string) => todasLasFotos.filter((f) => f.producto.categoria === c).length;
+---
+<Base titulo="Galería de trabajos" descripcion="Fotos de pailas, fondos, bateas, filtros, calderas y herramientas fabricadas por El Panelero para trapiches paneleros.">
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Galería</div><h2>Trabajos fabricados<br />por El Panelero.</h2></div>
+        <p>Pailas, fondos, bateas, filtros, calderas y herramientas para la industria panelera. Toca una foto para verla en grande.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar fotos por material o tipo">
+        <button class="filtro activo" data-filtro="todos">Todas ({todasLasFotos.length})</button>
+        {categorias.map((c) => <button class="filtro" data-filtro={c}>{c} ({cuantas(c)})</button>)}
+      </div>
+      <div class="mosaico">
+        {todasLasFotos.map((f, i) => (
+          <figure data-categoria={f.producto.categoria}>
+            <a href={grandes[i]} data-zoom>
+              <Image src={f.imagen} alt={f.alt} widths={[300, 520]} sizes="(max-width: 580px) 50vw, 280px" loading="lazy" />
+            </a>
+            <figcaption><a href={`/productos/${f.producto.slug}`}>{f.producto.nombre}</a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Lightbox />
+</Base>
+
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('.filtro')];
+  const fotos = [...document.querySelectorAll<HTMLElement>('.mosaico figure')];
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      botones.forEach((x) => x.classList.toggle('activo', x === b));
+      fotos.forEach((fig) => (fig.hidden = f !== 'todos' && fig.dataset.categoria !== f));
+    }),
+  );
+</script>
+
+<style>
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filtro { padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; font-weight: 700; font-size: 0.84rem; }
+  .filtro.activo, .filtro:hover { background: var(--green); border-color: var(--green); color: #fff; }
+  figure[hidden] { display: none; }
+  .mosaico { columns: 4 240px; column-gap: 14px; }
+  figure { margin: 0 0 14px; break-inside: avoid; border-radius: 14px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); }
+  figure img { width: 100%; height: auto; transition: transform 0.35s; }
+  figure a[data-zoom] { display: block; overflow: hidden; }
+  figure:hover img { transform: scale(1.03); }
+  figcaption { padding: 9px 12px; font-size: 0.82rem; font-weight: 700; color: var(--green2); }
+  figcaption a:hover { text-decoration: underline; }
+  @media (max-width: 580px) { .mosaico { columns: 2; column-gap: 10px; } figure { margin-bottom: 10px; } }
+</style>

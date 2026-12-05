@@ -1,0 +1,133 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { productos, fotosDe, fotoGrande, type Producto } from '../../lib/productos';
+import { empresa, enlaceWhatsApp } from '../../config';
+
+// Astro genera una página por cada producto del archivo productos.json.
+export function getStaticPaths() {
+  return productos.map((producto) => ({ params: { slug: producto.slug }, props: { producto } }));
+}
+
+const { producto } = Astro.props as { producto: Producto };
+const fotos = fotosDe(producto);
+const [principal, ...resto] = fotos;
+const grandes = await Promise.all(fotos.map((f) => fotoGrande(f.imagen)));
+const og = principal ? (await getImage({ src: principal.imagen, width: 1200, format: 'jpg' })).src : undefined;
+const schemaProducto = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: producto.nombre,
+  description: producto.descripcion,
+  category: producto.categoria,
+  brand: { '@type': 'Brand', name: empresa.nombreCorto },
+  manufacturer: { '@type': 'Organization', name: empresa.nombre },
+  ...(og && { image: new URL(og, Astro.site).href }),
+};
+const schemaMigas = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: producto.nombre, item: new URL(Astro.url.pathname, Astro.site).href },
+  ],
+};
+// Si la categoría tiene pocos productos, se completa con otros que tengan fotos.
+const relacionados = [
+  ...productos.filter((p) => p.slug !== producto.slug && p.categoria === producto.categoria && p.fotos.length),
+  ...productos.filter((p) => p.slug !== producto.slug && p.categoria !== producto.categoria && p.fotos.length),
+].slice(0, 3);
+---
+<Base titulo={producto.nombre} descripcion={producto.resumen} imagen={og} schema={[schemaProducto, schemaMigas]}>
+  <section class="detalle">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/#catalogo">Productos</a> › <span>{producto.nombre}</span></nav>
+      <div class="detalle-grid">
+        <div class="galeria">
+          {principal ? (
+            <a class="principal" href={grandes[0]} data-zoom>
+              <Image src={principal.imagen} alt={principal.alt} widths={[480, 760, 1100]} sizes="(max-width: 900px) 100vw, 620px" loading="eager" />
+            </a>
+          ) : (
+            <div class="principal vacio"><span>◆</span>Foto próximamente</div>
+          )}
+          {resto.length > 0 && (
+            <div class="miniaturas">
+              {resto.map((f, i) => (
+                <a href={grandes[i + 1]} data-zoom>
+                  <Image src={f.imagen} alt={f.alt} width={240} height={180} fit="cover" loading="lazy" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="info">
+          <div class="kicker">{producto.etiqueta ?? producto.categoria}</div>
+          <h1>{producto.nombre}</h1>
+          <p class="lead">{producto.descripcion}</p>
+          <div class="consulta">
+            <h2>Para cotizar, cuéntanos:</h2>
+            <ul>{producto.consulta.map((c) => <li>{c}</li>)}</ul>
+          </div>
+          <div class="acciones">
+            <a class="btn gold" href="#cotizar">Solicitar cotización</a>
+            <a class="btn light" href={enlaceWhatsApp(`Hola, quiero más información sobre ${producto.nombre} de El Panelero. ¿Me pueden compartir medidas y precio?`)} target="_blank" rel="noopener">Preguntar por WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="cotizar">
+    <div class="wrap quote-grid">
+      <div>
+        <div class="eyebrow">Cotización</div>
+        <h2>Cotiza tu {producto.nombre.toLowerCase()}.</h2>
+        <p>Completa los datos y se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+      </div>
+      <QuoteForm productoInicial={producto.nombre} />
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">También te puede interesar</div><h2>Productos relacionados</h2></div></div>
+        <div class="products">{relacionados.map((p) => <ProductCard producto={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Lightbox />
+</Base>
+
+<style>
+  .detalle { padding-top: 34px; }
+  .migas { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+  .migas a:hover { color: var(--green2); text-decoration: underline; }
+  .detalle-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
+  .principal { display: block; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--cream); }
+  .principal img { width: 100%; height: 100%; object-fit: contain; } /* muestra el producto completo */
+  .principal.vacio { display: grid; place-items: center; align-content: center; gap: 8px; color: var(--muted); }
+  .principal.vacio span { font-size: 3rem; color: var(--green2); opacity: 0.5; }
+  .miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 10px; }
+  .miniaturas a { border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .miniaturas img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+  .miniaturas a:hover img { transform: scale(1.06); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.045em; margin: 10px 0 18px; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  .consulta { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 24px 0; }
+  .consulta h2 { font-size: 1rem; margin-bottom: 10px; }
+  .consulta ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+  .quote { background: var(--green); color: #fff; }
+  .quote-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 55px; align-items: start; }
+  .quote h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.08; letter-spacing: -0.045em; }
+  .quote p { color: #d2e0d8; }
+  @media (max-width: 900px) {
+    .detalle-grid, .quote-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+</style>
